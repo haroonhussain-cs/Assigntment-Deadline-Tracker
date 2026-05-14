@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Assignment Deadline Tracker</title>
+
+<style>
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#1e1b4b,#312e81,#4c1d95);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+width:350px;
+background:#111827;
+padding:20px;
+border-radius:10px;
+}
+
+h1{
+text-align:center;
+}
+
+input,select,button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:5px;
+box-sizing:border-box;
+}
+
+input,select{
+background:#374151;
+color:white;
+}
+
+button{
+background:#7c3aed;
+color:white;
+cursor:pointer;
+}
+
+.task{
+padding:10px;
+margin-top:10px;
+border-radius:5px;
+background:#374151;
+}
+
+.red{
+background:#dc2626;
+}
+
+.amber{
+background:#d97706;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Assignment Deadline Tracker</h1>
+
+<input type="text" id="title" placeholder="Assignment Title">
+
+<input type="text" id="subject" placeholder="Subject">
+
+<input type="date" id="date">
+
+<select id="priority">
+<option>High Priority</option>
+<option>Medium Priority</option>
+<option>Low Priority</option>
+</select>
+
+<button onclick="addTask()">Add Assignment</button>
+
+<div id="list"></div>
+
+</div>
+
+<script>
+let tasks=[];
+
+function addTask(){
+
+let title=document.getElementById("title").value;
+let subject=document.getElementById("subject").value;
+let date=document.getElementById("date").value;
+let priority=document.getElementById("priority").value;
+
+if(title==""||subject==""||date==""){
+alert("Fill all fields");
+return;
+}
+
+let days=Math.ceil((new Date(date)-new Date())/(1000*60*60*24));
+
+let color="task";
+
+if(days<=1){
+color+=" red";
+}
+else if(days<=3){
+color+=" amber";
+}
+
+document.getElementById("list").innerHTML+=`
+<div class="${color}">
+<h3>${title}</h3>
+<p>${subject}</p>
+<p>${priority}</p>
+<p>Due in ${days} day(s)</p>
+</div>
+`;
+
+document.getElementById("title").value="";
+document.getElementById("subject").value="";
+document.getElementById("date").value="";
+}
+</script>
+
+</body>
+</html>
